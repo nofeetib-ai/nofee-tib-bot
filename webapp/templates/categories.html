@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+  <div class="col card">
+    <h3>Категории</h3>
+    <form method="post" action="{{ url_for('categories_add') }}">
+      <div class="row">
+        <div class="col"><label>Uz</label><input name="name_uz" required></div>
+        <div class="col"><label>Ru</label><input name="name_ru" required></div>
+      </div><br>
+      <button>Добавить</button>
+    </form>
+  </div>
+  <div class="col card">
+    <h3>Список</h3>
+    <table><tr><th>ID</th><th>Uz</th><th>Ru</th><th></th></tr>
+      {% for c in cats %}
+      <tr><td>{{c.id}}</td><td>{{c.name_uz}}</td><td>{{c.name_ru}}</td>
+        <td><a href="{{ url_for('categories_del', cid=c.id) }}" onclick="return confirm('Удалить?')">Удалить</a></td></tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

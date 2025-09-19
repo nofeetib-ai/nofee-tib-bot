@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+  <div class="col card">
+    <h3>Добавить товар</h3>
+    <form method="post" enctype="multipart/form-data" action="{{ url_for('products_add') }}">
+      <label>Категория</label>
+      <select name="category_id" required>
+        {% for c in cats %}<option value="{{c.id}}">{{c.name_ru}}</option>{% endfor %}
+      </select><br><br>
+      <div class="row">
+        <div class="col"><label>Название (uz)</label><input name="name_uz" required></div>
+        <div class="col"><label>Название (ru)</label><input name="name_ru" required></div>
+      </div><br>
+      <label>Цена (сум)</label><input name="price" type="number" required><br><br>
+      <div class="row">
+        <div class="col"><label>Описание (uz)</label><textarea name="desc_uz" rows="3" required></textarea></div>
+        <div class="col"><label>Описание (ru)</label><textarea name="desc_ru" rows="3" required></textarea></div>
+      </div><br>
+      <label>Фото</label><input type="file" name="photo" accept="image/*"><br><br>
+      <button>Сохранить</button>
+    </form>
+  </div>
+  <div class="col card">
+    <h3>Товары</h3>
+    <table>
+      <tr><th>ID</th><th>Категория</th><th>Название</th><th>Цена</th><th>Фото</th><th></th></tr>
+      {% for p in products %}
+      <tr>
+        <td>{{p.id}}</td>
+        <td>{{p.cat_ru}}</td>
+        <td>{{p.name_ru}}</td>
+        <td>{{p.price}}</td>
+        <td>{% if p.photo_path %}<code>{{p.photo_path}}</code>{% else %}-{% endif %}</td>
+        <td>
+          <a href="{{ url_for('products_edit', pid=p.id) }}">Редакт.</a> &nbsp;|&nbsp;
+          <a href="{{ url_for('products_del', pid=p.id) }}" onclick="return confirm('Удалить товар?')">Удалить</a>
+        </td>
+      </tr>
+      {% endfor %}
+    </table>
+  </div>
+</div>
+{% endblock %}

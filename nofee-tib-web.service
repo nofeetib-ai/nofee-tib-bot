@@ -1,0 +1,15 @@
+[Unit]
+Description=Nofee Tib Web Admin
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nofee-tib-bot
+ExecStart=/opt/nofee-tib-bot/.venv/bin/python -m webapp.app
+Restart=always
+RestartSec=5
+User=www-data
+Group=www-data
+
+[Install]
+WantedBy=multi-user.target

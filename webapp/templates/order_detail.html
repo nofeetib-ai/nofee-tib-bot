@@ -1,0 +1,31 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h3>Заказ #{{order.id}}</h3>
+  <p><b>Имя:</b> {{order.name}} | <b>Тел:</b> {{order.phone}}</p>
+  <p><b>Адрес:</b> {{order.address or ''}}</p>
+  <p><b>Локация:</b> {{order.location_lat}}, {{order.location_lon}}</p>
+  <p><b>Статус:</b> {{order.status}}</p>
+  <p><b>Трек:</b> {{order.tracking or '-'}}</p>
+  <h4>Товары</h4>
+  <ul>
+    {% for it in items %}
+      <li>{{it.name_ru}} × {{it.qty}} = {{it.qty * it.price}} сум</li>
+    {% endfor %}
+  </ul>
+  <form method="post" action="{{ url_for('orders_status', oid=order.id) }}">
+    <label>Сменить статус:</label>
+    <select name="status">
+      <option value="paid" {% if order.status=='paid' %}selected{% endif %}>Собираем</option>
+      <option value="delivery" {% if order.status=='delivery' %}selected{% endif %}>В доставке</option>
+    </select>
+    <button>Сохранить</button>
+  </form>
+  <br>
+  <form method="post" action="{{ url_for('orders_tracking', oid=order.id) }}">
+    <label>Трек-ссылка/номер</label>
+    <input name="tracking" value="{{order.tracking or ''}}">
+    <button>Отправить клиенту</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="card">
+  <h3>Редактировать товар #{{p.id}}</h3>
+  <form method="post" enctype="multipart/form-data">
+    <label>Категория</label>
+    <select name="category_id" required>
+      {% for c in cats %}
+      <option value="{{c.id}}" {% if c.id==p.category_id %}selected{% endif %}>{{c.name_ru}}</option>
+      {% endfor %}
+    </select><br><br>
+    <div class="row">
+      <div class="col"><label>Название (uz)</label><input name="name_uz" value="{{p.name_uz}}" required></div>
+      <div class="col"><label>Название (ru)</label><input name="name_ru" value="{{p.name_ru}}" required></div>
+    </div><br>
+    <label>Цена (сум)</label><input name="price" type="number" value="{{p.price}}" required><br><br>
+    <div class="row">
+      <div class="col"><label>Описание (uz)</label><textarea name="desc_uz" rows="3" required>{{p.desc_uz}}</textarea></div>
+      <div class="col"><label>Описание (ru)</label><textarea name="desc_ru" rows="3" required>{{p.desc_ru}}</textarea></div>
+    </div><br>
+    <label>Текущее фото:</label> {% if p.photo_path %}<code>{{p.photo_path}}</code>{% else %}-{% endif %}<br>
+    <input type="hidden" name="photo_path_existing" value="{{p.photo_path or ''}}">
+    <label>Новое фото (если заменить):</label> <input type="file" name="photo" accept="image/*"><br><br>
+    <button>Сохранить</button>
+  </form>
+</div>
+{% endblock %}

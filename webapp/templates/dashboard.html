@@ -1,0 +1,12 @@
+{% extends "layout.html" %}
+{% block content %}
+<div class="row">
+  <div class="col card">
+    <h3>Сводка</h3>
+    <p>Категорий: {{ counts.categories }}</p>
+    <p>Товаров: {{ counts.products }}</p>
+    <p>Заказов: {{ counts.orders }}</p>
+    <p>Адрес админки: <code>{{ settings.web_url }}/admin</code></p>
+  </div>
+</div>
+{% endblock %}
